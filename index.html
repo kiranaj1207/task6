@@ -1,0 +1,1079 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form | Next-Gen Design</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+        background: #0a0a0a;
+      }
+
+      /* Animated gradient orbs */
+      .orb {
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(147, 51, 234, 0.4),
+          rgba(79, 70, 229, 0.1)
+        );
+        filter: blur(80px);
+        animation: orbFloat 20s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      .orb-1 {
+        top: -200px;
+        right: -200px;
+        background: radial-gradient(
+          circle at 30% 30%,
+          rgba(236, 72, 153, 0.4),
+          rgba(139, 92, 246, 0.1)
+        );
+        animation-delay: -5s;
+      }
+
+      .orb-2 {
+        bottom: -200px;
+        left: -200px;
+        background: radial-gradient(
+          circle at 70% 70%,
+          rgba(34, 211, 238, 0.4),
+          rgba(59, 130, 246, 0.1)
+        );
+        animation-delay: -10s;
+      }
+
+      .orb-3 {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(168, 85, 247, 0.3),
+          transparent 70%
+        );
+        animation: orbPulse 15s ease-in-out infinite;
+      }
+
+      @keyframes orbFloat {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(50px, -50px) scale(1.1);
+        }
+        66% {
+          transform: translate(-30px, 30px) scale(0.9);
+        }
+      }
+
+      @keyframes orbPulse {
+        0%,
+        100% {
+          opacity: 0.3;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: translate(-50%, -50%) scale(1.2);
+        }
+      }
+
+      /* Grid overlay */
+      .grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        position: relative;
+        z-index: 10;
+        perspective: 1000px;
+      }
+
+      .form-wrapper {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-radius: 40px;
+        padding: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow:
+          0 25px 50px -12px rgba(0, 0, 0, 0.5),
+          inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        transform-style: preserve-3d;
+        animation: formAppear 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .form-wrapper::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          rgba(255, 255, 255, 0.5),
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        animation: scanline 8s linear infinite;
+      }
+
+      @keyframes scanline {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(100%);
+        }
+      }
+
+      .form-wrapper::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at var(--x, 50%) var(--y, 50%),
+          rgba(255, 255, 255, 0.15),
+          transparent 50%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+
+      .form-wrapper:hover::after {
+        opacity: 1;
+      }
+
+      @keyframes formAppear {
+        0% {
+          opacity: 0;
+          transform: translateY(100px) rotateX(-20deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotateX(0);
+        }
+      }
+
+      .form-header {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      .form-header h1 {
+        font-size: 3.5em;
+        font-weight: 700;
+        background: linear-gradient(135deg, #fff, #a78bfa, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% 200%;
+        animation: gradientShift 8s ease infinite;
+        margin-bottom: 15px;
+        letter-spacing: -1px;
+        text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+      }
+
+      @keyframes gradientShift {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      .form-header p {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1.1em;
+        line-height: 1.6;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .form-group {
+        margin-bottom: 30px;
+        position: relative;
+        transform-style: preserve-3d;
+      }
+
+      .input-wrapper {
+        position: relative;
+        transform-style: preserve-3d;
+      }
+
+      .input-wrapper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(147, 51, 234, 0.2),
+          rgba(79, 70, 229, 0.2)
+        );
+        border-radius: 20px;
+        padding: 2px;
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .input-wrapper:hover::before {
+        opacity: 1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 10px;
+        color: rgba(255, 255, 255, 0.8);
+        font-weight: 500;
+        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        transform: translateZ(10px);
+        transition: all 0.3s;
+      }
+
+      .form-group:hover label {
+        color: #a78bfa;
+        transform: translateZ(20px);
+        text-shadow: 0 0 15px rgba(167, 139, 250, 0.5);
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 16px 20px;
+        background: rgba(0, 0, 0, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        font-size: 1em;
+        font-family: "Space Grotesk", sans-serif;
+        color: white;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+        z-index: 1;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+        font-weight: 300;
+        transition: all 0.3s;
+      }
+
+      input:hover,
+      textarea:hover {
+        border-color: rgba(147, 51, 234, 0.5);
+        background: rgba(0, 0, 0, 0.5);
+        transform: scale(1.02) translateY(-2px);
+        box-shadow:
+          0 10px 30px -10px rgba(147, 51, 234, 0.3),
+          0 0 0 1px rgba(147, 51, 234, 0.2);
+      }
+
+      input:focus,
+      textarea:focus {
+        outline: none;
+        border-color: #9333ea;
+        background: rgba(0, 0, 0, 0.6);
+        transform: scale(1.02) translateY(-3px);
+        box-shadow:
+          0 20px 40px -15px rgba(147, 51, 234, 0.4),
+          0 0 0 2px rgba(147, 51, 234, 0.3);
+      }
+
+      input:focus::placeholder,
+      textarea:focus::placeholder {
+        transform: translateX(10px);
+        opacity: 0.5;
+      }
+
+      textarea {
+        resize: vertical;
+        min-height: 140px;
+      }
+
+      /* Floating particles */
+      .particle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: white;
+        border-radius: 50%;
+        pointer-events: none;
+        opacity: 0;
+        animation: particleFloat 3s ease-in-out infinite;
+      }
+
+      @keyframes particleFloat {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-20px) scale(1.5);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-40px) scale(0.5);
+        }
+      }
+
+      .error-message {
+        color: #f87171;
+        font-size: 0.85em;
+        margin-top: 8px;
+        padding-left: 10px;
+        min-height: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        animation: slideError 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        text-shadow: 0 0 10px rgba(248, 113, 113, 0.5);
+      }
+
+      .error-message::before {
+        content: "◆";
+        font-size: 10px;
+        color: #f87171;
+        animation: spin 2s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes slideError {
+        0% {
+          opacity: 0;
+          transform: translateX(-20px) rotate(-5deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translateX(0) rotate(0);
+        }
+      }
+
+      button {
+        width: 100%;
+        padding: 18px 24px;
+        background: linear-gradient(135deg, #9333ea, #4f46e5, #ec4899);
+        background-size: 200% 200%;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.4s;
+        margin-top: 20px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        animation: gradientShift 4s ease infinite;
+        box-shadow:
+          0 10px 30px -5px rgba(147, 51, 234, 0.5),
+          0 0 0 1px rgba(255, 255, 255, 0.1);
+      }
+
+      button::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      button:hover::before {
+        width: 400px;
+        height: 400px;
+      }
+
+      button:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow:
+          0 20px 40px -5px rgba(147, 51, 234, 0.7),
+          0 0 0 2px rgba(255, 255, 255, 0.2);
+        letter-spacing: 3px;
+      }
+
+      button:active {
+        transform: translateY(-2px) scale(0.98);
+      }
+
+      .send-icon {
+        transition: all 0.4s;
+        filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+      }
+
+      button:hover .send-icon {
+        transform: translateX(10px) rotate(10deg) scale(1.2);
+      }
+
+      .success-message {
+        margin-top: 30px;
+        padding: 18px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(16, 185, 129, 0.2),
+          rgba(5, 150, 105, 0.2)
+        );
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        color: #34d399;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        font-weight: 500;
+        font-size: 1em;
+        animation:
+          successGlow 2s ease-in-out infinite,
+          slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: none;
+        box-shadow: 0 0 30px rgba(16, 185, 129, 0.2);
+      }
+
+      .success-message.show {
+        display: flex;
+      }
+
+      @keyframes successGlow {
+        0%,
+        100% {
+          box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+        }
+        50% {
+          box-shadow: 0 0 40px rgba(16, 185, 129, 0.4);
+        }
+      }
+
+      @keyframes slideUp {
+        0% {
+          opacity: 0;
+          transform: translateY(30px) scale(0.9);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      input.error,
+      textarea.error {
+        border-color: #ef4444;
+        background: rgba(239, 68, 68, 0.1);
+        animation:
+          errorPulse 2s infinite,
+          shake 0.5s;
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+      }
+
+      @keyframes errorPulse {
+        0%,
+        100% {
+          border-color: #ef4444;
+        }
+        50% {
+          border-color: #fca5a5;
+        }
+      }
+
+      input.valid,
+      textarea.valid {
+        border-color: #10b981;
+        background: rgba(16, 185, 129, 0.1);
+        animation: validPulse 2s infinite;
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+      }
+
+      @keyframes validPulse {
+        0%,
+        100% {
+          border-color: #10b981;
+        }
+        50% {
+          border-color: #6ee7b7;
+        }
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        15% {
+          transform: translateX(-15px);
+        }
+        30% {
+          transform: translateX(15px);
+        }
+        45% {
+          transform: translateX(-10px);
+        }
+        60% {
+          transform: translateX(10px);
+        }
+        75% {
+          transform: translateX(-5px);
+        }
+        90% {
+          transform: translateX(5px);
+        }
+      }
+
+      .char-counter {
+        text-align: right;
+        font-size: 0.8em;
+        color: rgba(255, 255, 255, 0.4);
+        margin-top: 8px;
+        font-weight: 400;
+        transition: all 0.3s;
+        letter-spacing: 1px;
+      }
+
+      .char-counter.max {
+        color: #f59e0b;
+        animation: counterWarn 1s infinite;
+      }
+
+      @keyframes counterWarn {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      /* Loading spinner */
+      .loading-spinner {
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spinnerRotate 0.8s linear infinite;
+        display: inline-block;
+      }
+
+      @keyframes spinnerRotate {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      button.loading {
+        pointer-events: none;
+        opacity: 0.7;
+      }
+
+      button.loading .send-icon {
+        display: none;
+      }
+
+      button.loading::after {
+        content: "";
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spinnerRotate 0.8s linear infinite;
+      }
+
+      /* 3D tilt effect */
+      .tilt-effect {
+        transform-style: preserve-3d;
+        transition: transform 0.1s;
+      }
+
+      @media (max-width: 480px) {
+        .form-wrapper {
+          padding: 30px 25px;
+        }
+
+        .form-header h1 {
+          font-size: 2.5em;
+        }
+
+        button {
+          padding: 16px 20px;
+          font-size: 1em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container" id="container">
+      <div class="form-wrapper" id="formWrapper">
+        <div class="form-header">
+          <h1>Let's Connect</h1>
+          <p>
+            Experience the future of communication. Drop us a message and we'll
+            respond in style.
+          </p>
+        </div>
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="name">FULL NAME</label>
+            <div class="input-wrapper">
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                autocomplete="name"
+              />
+            </div>
+            <div class="error-message" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">EMAIL ADDRESS</label>
+            <div class="input-wrapper">
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+              />
+            </div>
+            <div class="error-message" id="emailError"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">MESSAGE</label>
+            <div class="input-wrapper">
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="What would you like to say?"
+                maxlength="500"
+              ></textarea>
+            </div>
+            <div class="char-counter" id="charCounter">0/500</div>
+            <div class="error-message" id="messageError"></div>
+          </div>
+
+          <button type="submit" id="submitBtn">
+            <span>Send Message</span>
+            <svg
+              class="send-icon"
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="currentColor"
+            >
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+            </svg>
+          </button>
+
+          <div class="success-message" id="successMessage">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+              <path
+                d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"
+              />
+            </svg>
+            <span>Message transmitted successfully!</span>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("contactForm");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const messageInput = document.getElementById("message");
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const messageError = document.getElementById("messageError");
+        const successMessage = document.getElementById("successMessage");
+        const charCounter = document.getElementById("charCounter");
+        const submitBtn = document.getElementById("submitBtn");
+        const formWrapper = document.getElementById("formWrapper");
+
+        // Email validation regex - strict
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+
+        // Name validation - at least 2 letters, only letters and spaces
+        const nameRegex = /^[A-Za-z\s]{2,50}$/;
+
+        // Create particles
+        function createParticles() {
+          for (let i = 0; i < 20; i++) {
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 3 + "s";
+            particle.style.background = `hsl(${Math.random() * 60 + 280}, 70%, 60%)`;
+            formWrapper.appendChild(particle);
+          }
+        }
+        createParticles();
+
+        // 3D tilt effect
+        formWrapper.addEventListener("mousemove", (e) => {
+          const rect = formWrapper.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = (y - centerY) / 20;
+          const rotateY = (centerX - x) / 20;
+
+          formWrapper.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+          // Update gradient position
+          formWrapper.style.setProperty("--x", (x / rect.width) * 100 + "%");
+          formWrapper.style.setProperty("--y", (y / rect.height) * 100 + "%");
+        });
+
+        formWrapper.addEventListener("mouseleave", () => {
+          formWrapper.style.transform =
+            "perspective(1000px) rotateX(0) rotateY(0)";
+        });
+
+        // Character counter
+        messageInput.addEventListener("input", function () {
+          const length = this.value.length;
+          charCounter.textContent = `${length}/500`;
+
+          if (length >= 450) {
+            charCounter.classList.add("max");
+          } else {
+            charCounter.classList.remove("max");
+          }
+
+          validateMessageField();
+        });
+
+        // Real-time validation with effects
+        nameInput.addEventListener("input", function () {
+          validateNameField();
+        });
+
+        emailInput.addEventListener("input", function () {
+          validateEmailField();
+        });
+
+        // Clear validation on focus
+        [nameInput, emailInput, messageInput].forEach((input) => {
+          input.addEventListener("focus", function () {
+            this.classList.remove("error", "valid");
+            if (input === nameInput) nameError.textContent = "";
+            if (input === emailInput) emailError.textContent = "";
+            if (input === messageInput) messageError.textContent = "";
+          });
+        });
+
+        function validateNameField() {
+          const name = nameInput.value.trim();
+
+          if (name === "") {
+            nameError.textContent = "Name field is required";
+            nameInput.classList.add("error");
+            nameInput.classList.remove("valid");
+            return false;
+          } else if (name.length < 2) {
+            nameError.textContent = "Name must be at least 2 characters";
+            nameInput.classList.add("error");
+            nameInput.classList.remove("valid");
+            return false;
+          } else if (!nameRegex.test(name)) {
+            nameError.textContent = "Name can only contain letters and spaces";
+            nameInput.classList.add("error");
+            nameInput.classList.remove("valid");
+            return false;
+          } else {
+            nameError.textContent = "";
+            nameInput.classList.remove("error");
+            nameInput.classList.add("valid");
+            return true;
+          }
+        }
+
+        function validateEmailField() {
+          const email = emailInput.value.trim();
+
+          if (email === "") {
+            emailError.textContent = "Email field is required";
+            emailInput.classList.add("error");
+            emailInput.classList.remove("valid");
+            return false;
+          } else if (!emailRegex.test(email)) {
+            emailError.textContent =
+              "Please enter a valid email (e.g., name@domain.com)";
+            emailInput.classList.add("error");
+            emailInput.classList.remove("valid");
+            return false;
+          } else {
+            emailError.textContent = "";
+            emailInput.classList.remove("error");
+            emailInput.classList.add("valid");
+            return true;
+          }
+        }
+
+        function validateMessageField() {
+          const message = messageInput.value.trim();
+
+          if (message === "") {
+            messageError.textContent = "Message field is required";
+            messageInput.classList.add("error");
+            messageInput.classList.remove("valid");
+            return false;
+          } else if (message.length < 10) {
+            messageError.textContent = "Message must be at least 10 characters";
+            messageInput.classList.add("error");
+            messageInput.classList.remove("valid");
+            return false;
+          } else {
+            messageError.textContent = "";
+            messageInput.classList.remove("error");
+            messageInput.classList.add("valid");
+            return true;
+          }
+        }
+
+        function validateForm() {
+          const isNameValid = validateNameField();
+          const isEmailValid = validateEmailField();
+          const isMessageValid = validateMessageField();
+
+          return isNameValid && isEmailValid && isMessageValid;
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          successMessage.classList.remove("show");
+
+          // Add shimmer effect
+          formWrapper.style.animation = "none";
+          formWrapper.offsetHeight;
+          formWrapper.style.animation = "formAppear 0.5s";
+
+          const isValid = validateForm();
+
+          if (isValid) {
+            submitBtn.classList.add("loading");
+            submitBtn.disabled = true;
+
+            // Create success particles
+            for (let i = 0; i < 10; i++) {
+              setTimeout(() => {
+                const particle = document.createElement("div");
+                particle.className = "particle";
+                particle.style.left = "50%";
+                particle.style.top = "50%";
+                particle.style.background = "#10b981";
+                particle.style.animation = "particleFloat 1s ease-out forwards";
+                formWrapper.appendChild(particle);
+
+                setTimeout(() => particle.remove(), 1000);
+              }, i * 100);
+            }
+
+            setTimeout(() => {
+              successMessage.classList.add("show");
+
+              console.log(
+                "%c✨ FORM SUBMITTED ✨",
+                "color: #10b981; font-size: 16px; font-weight: bold;",
+              );
+              console.log({
+                name: nameInput.value.trim(),
+                email: emailInput.value.trim(),
+                message: messageInput.value.trim(),
+                timestamp: new Date().toLocaleString(),
+              });
+
+              setTimeout(() => {
+                form.reset();
+                successMessage.classList.remove("show");
+
+                [nameInput, emailInput, messageInput].forEach((input) => {
+                  input.classList.remove("valid", "error");
+                });
+
+                nameError.textContent = "";
+                emailError.textContent = "";
+                messageError.textContent = "";
+                charCounter.textContent = "0/500";
+
+                submitBtn.classList.remove("loading");
+                submitBtn.disabled = false;
+              }, 3000);
+            }, 1500);
+          } else {
+            // Shake form on error
+            formWrapper.style.animation = "shake 0.5s";
+            setTimeout(() => {
+              formWrapper.style.animation = "";
+            }, 500);
+
+            // Scroll to first error
+            const firstError = document.querySelector(".error");
+            if (firstError) {
+              firstError.scrollIntoView({
+                behavior: "smooth",
+                block: "center",
+              });
+            }
+          }
+        });
+
+        // Test function to demonstrate validation
+        window.testValidation = function () {
+          console.clear();
+          console.log(
+            "%c🔬 TESTING VALIDATION SYSTEM 🔬",
+            "color: #9333ea; font-size: 14px; font-weight: bold;",
+          );
+
+          const testCases = [
+            { name: "", email: "", message: "", desc: "Empty fields" },
+            {
+              name: "a",
+              email: "a@b.c",
+              message: "short",
+              desc: "Name too short",
+            },
+            {
+              name: "John123",
+              email: "test@test.com",
+              message: "Valid message with enough length",
+              desc: "Name with numbers",
+            },
+            {
+              name: "John Doe",
+              email: "a@g",
+              message: "Valid message here",
+              desc: "Invalid email (a@g)",
+            },
+            {
+              name: "John Doe",
+              email: "test@test.com",
+              message: "Hi",
+              desc: "Message too short",
+            },
+            {
+              name: "John Doe",
+              email: "valid@email.com",
+              message: "This is a proper message with enough text",
+              desc: "All valid",
+            },
+          ];
+
+          testCases.forEach((test, index) => {
+            nameInput.value = test.name;
+            emailInput.value = test.email;
+            messageInput.value = test.message;
+
+            const result = validateForm();
+            console.log(
+              `Test ${index + 1}: ${test.desc} - ${result ? "✅ PASS" : "❌ FAIL"}`,
+            );
+          });
+
+          // Reset
+          nameInput.value = "";
+          emailInput.value = "";
+          messageInput.value = "";
+          [nameInput, emailInput, messageInput].forEach((input) => {
+            input.classList.remove("valid", "error");
+          });
+          nameError.textContent = "";
+          emailError.textContent = "";
+          messageError.textContent = "";
+          charCounter.textContent = "0/500";
+        };
+      });
+    </script>
+  </body>
+</html>
